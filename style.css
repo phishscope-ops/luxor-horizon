@@ -160,3 +160,17 @@ fieldset{border:0}legend,.fld span,.pl{font-weight:600;font-size:.92rem;color:va
 .foot .wave-div{top:auto;bottom:100%;margin-bottom:-1px}
 .foot .fine{text-align:left}
 @media (max-width:900px){.nav,.nav.solid{backdrop-filter:none;-webkit-backdrop-filter:none}.nav.solid{background:rgba(7,20,38,.97)}.links{height:100vh;height:100dvh}}
+
+/* UI polish v2.1 (CSS only) */
+.hero-copy h1,.hero-copy .eyebrow{text-shadow:0 2px 24px rgba(7,20,38,.55),0 1px 3px rgba(7,20,38,.4)}
+.hero-base p{text-shadow:0 1px 14px rgba(7,20,38,.8)}
+.hero-stats b{color:#fff;text-shadow:0 1px 10px rgba(7,20,38,.7)}
+.hero-stats span{color:rgba(255,255,255,.88);text-shadow:0 1px 8px rgba(7,20,38,.8)}
+.btn.glass{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.7);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.btn.glass:hover{background:rgba(255,255,255,.28)}
+.btn.gold:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(214,163,48,.45)}
+.btn:focus-visible,.fbtn:focus-visible,a:focus-visible{outline:3px solid #f2c14e;outline-offset:3px}
+img{image-rendering:auto}
+@media (hover:hover){.fbtn{transition:background .2s,transform .2s}.fbtn:hover{transform:translateY(-1px)}}
+@media (max-width:520px){.hero-copy h1{text-wrap:balance}}
+@media (prefers-reduced-motion:reduce){.btn,.fbtn{transition:none!important}}
