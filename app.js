@@ -111,6 +111,7 @@ function homeView() {
   return `
   <section class="hero" id="hero"><div class="hero-pin">
     ${heroScene()}
+    <canvas class="hero3d" aria-hidden="true"></canvas>
     <div class="hero-copy">
       <p class="kicker">Private tours in Luxor, Egypt</p>
       <h1 aria-label="Luxor, as the sun sees it.">${'Luxor, as the sun sees it.'.split(' ').map((w, i) => `<span class="w" style="--i:${i}">${w}&nbsp;</span>`).join('')}</h1></div>
@@ -254,6 +255,7 @@ function initHero() {
     const loop = now => { const k = ((now - t0) / 1000 / 46) % 1; felucca.setAttribute('transform', `translate(${-140 + k * 1900} ${790 + Math.sin(now / 900) * 3})`); raf = requestAnimationFrame(loop); };
     raf = requestAnimationFrame(loop); cleanup.push(() => cancelAnimationFrame(raf));
   } else felucca.setAttribute('transform', 'translate(560 790)');
+  if (window.initHero3D) initHero3D(document.querySelector('#hero .hero3d'), { colors: ['#e0a83a', '#19a7a0', '#f2a65a'], count: 70, spin: 0.00009, opacity: 0.5, shape: false });
 }
 
 function initReveal() {
