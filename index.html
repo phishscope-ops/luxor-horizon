@@ -26,6 +26,23 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div id="intro" aria-hidden="true"><div class="intro-stage">
+  <svg class="intro-sun" viewBox="-60 -60 120 120" aria-hidden="true"><defs><radialGradient id="introGlow"><stop offset="0" stop-color="#fff3c4" stop-opacity=".9"/><stop offset=".4" stop-color="#ffd27a" stop-opacity=".5"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient></defs><circle r="52" fill="url(#introGlow)"/><g class="intro-rays" fill="none" stroke="#f3c565" stroke-width="2.2" stroke-linecap="round"><path d="M19.0 0.0L25.0 0.0M16.5 9.5L25.1 14.5M9.5 16.5L12.5 21.7M0.0 19.0L0.0 29.0M-9.5 16.5L-12.5 21.7M-16.5 9.5L-25.1 14.5M-19.0 0.0L-25.0 0.0M-16.5 -9.5L-25.1 -14.5M-9.5 -16.5L-12.5 -21.7M-0.0 -19.0L-0.0 -29.0M9.5 -16.5L12.5 -21.7M16.5 -9.5L25.1 -14.5"/></g><circle r="16" fill="#E0A83A"/><circle r="12.5" fill="#f3c565"/></svg>
+  <div class="intro-brand">Luxor Horizon<small>Tours</small></div>
+</div></div>
+<script>
+(function(){
+  var intro=document.getElementById('intro');
+  var weak=matchMedia('(prefers-reduced-motion: reduce)').matches
+    ||(navigator.connection&&navigator.connection.saveData)
+    ||(navigator.hardwareConcurrency||8)<=2||(navigator.deviceMemory||8)<=2
+    ||((navigator.hardwareConcurrency||8)<=4&&(navigator.deviceMemory||8)<=4);
+  var seen=true; try{seen=!!sessionStorage.getItem('lht-seen');}catch(e){}
+  function play(){document.body.classList.add('play');if(intro){intro.classList.add('done');try{sessionStorage.setItem('lht-seen','1');}catch(e){}}}
+  if(weak||seen){if(intro)intro.classList.add('skip');document.body.classList.add('play');}
+  else setTimeout(play,1900);
+})();
+</script>
 <header class="nav" id="nav">
   <a class="brand" href="#/" aria-label="Luxor Horizon Tours, home">
     <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><circle cx="20" cy="22" r="9" fill="#E0A83A"/><path d="M2 27q9-5 18 0t18 0" stroke="#19A7A0" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M2 33q9-5 18 0t18 0" stroke="#19A7A0" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".6"/></svg>

@@ -15,6 +15,7 @@ const img = (n, small) => `img/${n}${small ? '-s' : ''}.jpg`;
 $('#navWa').href = WA_HELLO; $('#waFloat').href = WA_HELLO;
 
 /* ---------- vector helpers ---------- */
+const sunMark = `<svg class="sunmark" viewBox="-32 -32 64 64" aria-hidden="true"><circle r="13" fill="currentColor"/><g class="sm-rays" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M19.0 0.0L25.0 0.0M16.5 9.5L25.1 14.5M9.5 16.5L12.5 21.7M0.0 19.0L0.0 29.0M-9.5 16.5L-12.5 21.7M-16.5 9.5L-25.1 14.5M-19.0 0.0L-25.0 0.0M-16.5 -9.5L-25.1 -14.5M-9.5 -16.5L-12.5 -21.7M-0.0 -19.0L-0.0 -29.0M9.5 -16.5L12.5 -21.7M16.5 -9.5L25.1 -14.5"/></g></svg>`;
 const hiero = `<svg class="hiero" viewBox="0 0 300 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h92"/><path d="M204 12h92"/><circle cx="150" cy="12" r="6"/><path d="M150 2v4M150 18v4M138 12h-3M165 12h-3M141 3l2 3M159 3l-2 3M141 21l2-3M159 21l-2-3"/><path d="M104 12l8-7 8 7-8 7zM180 12l8-7 8 7-8 7z"/></g></svg>`;
 const waves = (c) => `<svg class="wave-div" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path fill="${c}" d="M0 40C120 10 240 10 360 40s240 30 360 0 240-30 360 0 240 30 360 0V90H0Z"><animate attributeName="d" dur="14s" repeatCount="indefinite" values="M0 40C120 10 240 10 360 40s240 30 360 0 240-30 360 0 240 30 360 0V90H0Z;M0 30C120 55 240 55 360 30s240-30 360 0 240 30 360 5 240-20 360 5V90H0Z;M0 40C120 10 240 10 360 40s240 30 360 0 240-30 360 0 240 30 360 0V90H0Z"/></path></svg>`;
 const icon = {
@@ -126,20 +127,20 @@ function homeView() {
   <div class="ribbon" aria-hidden="true"><div class="track">${m}</div></div>
 
   <section class="sec" id="tours"><div class="wrap">
-    <header class="sh reveal">${hiero}<h2>Pick a day. The price is already on it.</h2><p>Half days, full days and sails, each with its own page, photos and per-person price. Open one to see the day hour by hour, or add it straight to your trip.</p></header>
+    <header class="sh reveal">${sunMark}<h2>Pick a day. The price is already on it.</h2><p>Half days, full days and sails, each with its own page, photos and per-person price. Open one to see the day hour by hour, or add it straight to your trip.</p></header>
     <div class="filters reveal" role="group" aria-label="Filter tours">${ff}</div>
     <div class="grid" id="grid">${tourGrid()}</div>
     <p class="fine reveal">Sample rates, per person, benchmarked against Luxor operators in November 2026.</p>
   </div></section>
 
   <section class="sec dark why" id="why">${waves('#f6f4ef')}<div class="wrap">
-    <header class="sh reveal">${hiero}<h2>What booking with us feels like</h2></header>
+    <header class="sh reveal">${sunMark}<h2>What booking with us feels like</h2></header>
     <div class="whys">${D.whyItems.map((w, i) => `<div class="why reveal" style="--d:${i * .08}s"><span class="wi">${ic(whyIcons[i])}</span><h3>${w.title}</h3><p>${w.line}</p></div>`).join('')}</div>
     <div class="count reveal"><div><b data-n="9">0</b><span>private tours</span></div><div><b data-n="6">0</b><span>languages with a guide</span></div><div><b data-n="48" data-suf="h">0</b><span>free cancellation window</span></div><div><b data-n="24" data-suf="/7">0</b><span>WhatsApp line</span></div></div>
   </div></section>
 
   <section class="sec steps"><div class="wrap">
-    <header class="sh reveal">${hiero}<h2>Three steps. No forms that vanish.</h2></header>
+    <header class="sh reveal">${sunMark}<h2>Three steps. No forms that vanish.</h2></header>
     <ol class="stepper">
       <li class="reveal"><span class="sn">1</span><h3>Tell us what you love</h3><p>Your dates and interests, here or on WhatsApp.</p></li>
       <li class="reveal" style="--d:.1s"><span class="sn">2</span><h3>Get a day-by-day plan</h3><p>One clear price, usually within a few hours.</p></li>
@@ -148,7 +149,7 @@ function homeView() {
   </div></section>
 
   <section class="sec reviews"><div class="wrap">
-    <header class="sh reveal">${hiero}<h2>What guests say</h2></header>
+    <header class="sh reveal">${sunMark}<h2>What guests say</h2></header>
     <div class="rgrid">${D.sampleReviews.map((r, i) => `<figure class="rev reveal" style="--d:${i * .1}s"><div class="stars" aria-label="5 stars">★★★★★</div><blockquote>${r.text}</blockquote><figcaption>${r.name}<span>${r.place}</span></figcaption></figure>`).join('')}</div>
     <p class="fine reveal">Sample cards. Connect the operator's live Tripadvisor or Google reviews here so every quote is real and dated.</p>
   </div></section>
@@ -178,7 +179,7 @@ function homeView() {
   </div></section>
 
   <section class="sec" id="faq"><div class="wrap narrow">
-    <header class="sh reveal">${hiero}<h2>Asked every week</h2></header>
+    <header class="sh reveal">${sunMark}<h2>Asked every week</h2></header>
     <div class="faq">${D.faqs.map(f => `<details class="reveal"><summary>${f.q}<i></i></summary><div><p>${f.a}</p></div></details>`).join('')}</div>
   </div></section>
   ${footer()}`;
